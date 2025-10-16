@@ -4090,9 +4090,7 @@ if __name__ == "__main__":
     while True:
         try:            
             bot.send_message(TG_ADMIN_USER_ID,f"🚀 tgto123：当前版本 {version}\n项目地址：https://github.com/walkingddd/tgto123-public 觉得好用能否帮忙点个小星星\n\n{USE_METHOD}")
-            try:
-            # 等待bot对象初始化完成
-                if bot:
+            if bot:
                     # 获取频道信息（返回Chat对象，而非字典）
                     # channel_chat = bot.get_chat('@tgto123update') # 禁用版本检查
                     # 禁用版本检查和强制退出逻辑
@@ -4105,10 +4103,11 @@ if __name__ == "__main__":
                     #     logger.warning(f"请更新最新版本，否则无法正常使用")
                     #     bot.send_message(TG_ADMIN_USER_ID, f"请更新最新版本，否则无法正常使用")
                     #     time.sleep(60)
-                break
-            except Exception as e:
-                logger.error(f"转发频道消息失败: {str(e)}")
+                pass
+            break
         except Exception as e:
+            logger.error(f"转发频道消息失败: {str(e)}")
+    except Exception as e:
             logger.error(f"由于网络等原因无法与TG Bot建立通信，30秒后重试...: {str(e)}")
             time.sleep(30)
     # 主进程控制逻辑
