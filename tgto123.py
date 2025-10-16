@@ -1590,16 +1590,19 @@ def handle_start(message):
         return
     reply_thread_pool.submit(send_reply, message,
                  f"🚀 欢迎使用tgto123网盘助手 v{version}！\n项目地址：https://github.com/walkingddd/tgto123-public 觉得好用能否帮忙点个小星星\n\n{USE_METHOD}")
-    try:
-        # 等待bot对象初始化完成
-        if bot:
-            # 获取频道信息（返回Chat对象，而非字典）
-            # channel_chat = bot.get_chat('@tgto123update') # 禁用版本检查
-            # 禁用版本检查和更新提醒
-            # pinned_message = channel_chat.pinned_message
-            # reply_thread_pool.submit(send_message,f"🚀 tgto123 当前版本为{version}，最新版本请见：\nhttps://t.me/tgto123update/{pinned_message.message_id}")
-    except Exception as e:                                  # 1601 行，向左移动，与 try 对齐
-        logger.error(f"转发频道消息失败: {str(e)}")           # 1602 行，正确缩进 4 个空格
+    try:  # 1593 行
+    # ------------------ try 块内容开始，向右缩进 4 个空格 ------------------
+    # 等待bot对象初始化完成
+    if bot:
+            pass  # <--- 必须有这一行，且缩进 8 个空格
+        # 获取频道信息（返回Chat对象，而非字典）
+        # channel_chat = bot.get_chat('@tgto123update') # 禁用版本检查
+        # 禁用版本检查和更新提醒
+        # pinned_message = channel_chat.pinned_message
+        # reply_thread_pool.submit(send_message,f"🚀 tgto123 当前版本为{version}，最新版本请见：\nhttps://t.me/tgto123update/{pinned_message.message_id}")
+    # ---------------------------------------------------------------------
+    except Exception as e:  # 1601 行，向左移动，与 try 对齐
+        logger.error(f"转发频道消息失败: {str(e)}") # 1602 行，正确缩进 4 个空格
 
 def save_env_filter(new_filter_value):
     """持久化保存过滤词到db/user.env文件"""
