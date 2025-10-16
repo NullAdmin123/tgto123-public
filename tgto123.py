@@ -1598,8 +1598,8 @@ def handle_start(message):
             # 禁用版本检查和更新提醒
             # pinned_message = channel_chat.pinned_message
             # reply_thread_pool.submit(send_message,f"🚀 tgto123 当前版本为{version}，最新版本请见：\nhttps://t.me/tgto123update/{pinned_message.message_id}")
-    except Exception as e:
-        logger.error(f"转发频道消息失败: {str(e)}")
+    except Exception as e:                                  # 1601 行，向左移动，与 try 对齐
+        logger.error(f"转发频道消息失败: {str(e)}")           # 1602 行，正确缩进 4 个空格
 
 def save_env_filter(new_filter_value):
     """持久化保存过滤词到db/user.env文件"""
