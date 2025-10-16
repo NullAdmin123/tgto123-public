@@ -1,0 +1,51 @@
+name: Docker Build and Push to Docker Hub
+
+# ----------------------------------------------------------------------
+# 触发条件: 当代码推送到 'main' 分支或创建新的 Release 时触发
+# ----------------------------------------------------------------------
+on:
+  push:
+    branches: [ main ]
+  release:
+    types: [ published ]
+
+# 定义工作流运行的环境
+jobs:
+  build_and_push_image:
+    runs-on: ubuntu-latest
+    
+    # 步骤列表
+    steps:
+    
+    # 1. 检出代码 (将代码下载到 GitHub Runner)
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    # 2. 登录到 Docker Hub
+    - name: Log in to Docker Hub
+      uses: docker/login-action@v3
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
+        
+    # 3. 设置镜像标签 (tags)
+    - name: Set up Docker metadata
+      id: meta
+      uses: docker/metadata-action@v5
+      with:
+        images: janky88/tgto123
+        
+        # 自动生成标签:
+        tags: |
+          type=raw,value=latest,enable={{isSourceBranch 'main'}}  # main 分支推送到 latest
+          type=semver,pattern={{version}}                          # 发布 Release 时推送到版本号
+
+    # 4. 构建并推送 Docker 镜像
+    - name: Build and push Docker image
+      uses: docker/build-push-action@v5
+      with:
+        context: .            # 构建上下文为当前目录 (即代码根目录)
+        file: ./Dockerfile    # 指定 Dockerfile 的路径
+        push: true            # 启用推送功能
+        tags: ${{ steps.meta.outputs.tags }}
+        labels: ${{ steps.meta.outputs.labels }}
