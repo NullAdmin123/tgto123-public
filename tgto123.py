@@ -4020,6 +4020,7 @@ def main():
                 # if pinned_message.message_id != newest_id:
                 #     bot.send_message(TG_ADMIN_USER_ID, f"🚀 tgto123 当前版本为{version}，最新版本请见：\nhttps://t.me/tgto123update/{pinned_message.message_id}")
                 #     bot.send_message(TG_ADMIN_USER_ID, f"请更新最新版本")
+                pass
             except Exception as e:
                 logger.error(f"转发频道消息失败: {str(e)}")
     except KeyboardInterrupt:
