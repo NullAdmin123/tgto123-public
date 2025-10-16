@@ -33,9 +33,7 @@ jobs:
       id: meta
       uses: docker/metadata-action@v5
       with:
-        # 定义上传的镜像名称: 您的用户名/您的仓库名
-        # 请将这里的 'your-docker-username/tgto123-juzhi' 替换为您的实际值
-        images: your-docker-username/tgto123-juzhi
+        images: janky88/tgto123
         
         # 自动生成标签:
         tags: |
