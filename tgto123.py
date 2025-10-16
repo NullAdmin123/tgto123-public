@@ -4107,9 +4107,6 @@ if __name__ == "__main__":
             break
         except Exception as e:
             logger.error(f"转发频道消息失败: {str(e)}")
-    except Exception as e:
-            logger.error(f"由于网络等原因无法与TG Bot建立通信，30秒后重试...: {str(e)}")
-            time.sleep(30)
     # 主进程控制逻辑
     restart_time = time_datetime(3, 0, 0)  # 设置在每天下午6:50:00重启
     
