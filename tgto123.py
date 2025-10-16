@@ -1594,10 +1594,10 @@ def handle_start(message):
         # 等待bot对象初始化完成
         if bot:
             # 获取频道信息（返回Chat对象，而非字典）
-            channel_chat = bot.get_chat('@tgto123update')
-            # 获取置顶消息（直接访问对象属性，而非字典get）
-            pinned_message = channel_chat.pinned_message
-            reply_thread_pool.submit(send_message,f"🚀 tgto123 当前版本为{version}，最新版本请见：\nhttps://t.me/tgto123update/{pinned_message.message_id}")
+            # channel_chat = bot.get_chat('@tgto123update') # 禁用版本检查
+            # 禁用版本检查和更新提醒
+            # pinned_message = channel_chat.pinned_message
+            # reply_thread_pool.submit(send_message,f"🚀 tgto123 当前版本为{version}，最新版本请见：\nhttps://t.me/tgto123update/{pinned_message.message_id}")
     except Exception as e:
         logger.error(f"转发频道消息失败: {str(e)}")
 
@@ -4011,12 +4011,12 @@ def main():
             if exit:
                 break
             try:
-                channel_chat = bot.get_chat('@tgto123update')
-                # 获取置顶消息（直接访问对象属性，而非字典get）
-                pinned_message = channel_chat.pinned_message
-                if pinned_message.message_id != newest_id:
-                    bot.send_message(TG_ADMIN_USER_ID, f"🚀 tgto123 当前版本为{version}，最新版本请见：\nhttps://t.me/tgto123update/{pinned_message.message_id}")
-                    bot.send_message(TG_ADMIN_USER_ID, f"请更新最新版本")
+                # channel_chat = bot.get_chat('@tgto123update') # 禁用版本检查
+                # 禁用版本检查和更新提醒
+                # pinned_message = channel_chat.pinned_message
+                # if pinned_message.message_id != newest_id:
+                #     bot.send_message(TG_ADMIN_USER_ID, f"🚀 tgto123 当前版本为{version}，最新版本请见：\nhttps://t.me/tgto123update/{pinned_message.message_id}")
+                #     bot.send_message(TG_ADMIN_USER_ID, f"请更新最新版本")
             except Exception as e:
                 logger.error(f"转发频道消息失败: {str(e)}")
     except KeyboardInterrupt:
@@ -4090,17 +4090,17 @@ if __name__ == "__main__":
             # 等待bot对象初始化完成
                 if bot:
                     # 获取频道信息（返回Chat对象，而非字典）
-                    channel_chat = bot.get_chat('@tgto123update')
-                    # 获取置顶消息（直接访问对象属性，而非字典get）
-                    pinned_message = channel_chat.pinned_message
-                    while True:                    
-                        bot.send_message(TG_ADMIN_USER_ID, f"🚀 tgto123 当前版本为{version}，最新版本请见：\nhttps://t.me/tgto123update/{pinned_message.message_id}")
-                        bot.send_message(TG_ADMIN_USER_ID,disclaimer_text)
-                        if pinned_message.message_id == newest_id:
-                            break
-                        logger.warning(f"请更新最新版本，否则无法正常使用")
-                        bot.send_message(TG_ADMIN_USER_ID, f"请更新最新版本，否则无法正常使用")
-                        time.sleep(60)
+                    # channel_chat = bot.get_chat('@tgto123update') # 禁用版本检查
+                    # 禁用版本检查和强制退出逻辑
+                    # pinned_message = channel_chat.pinned_message
+                    # while True:                    
+                    #     bot.send_message(TG_ADMIN_USER_ID, f"🚀 tgto123 当前版本为{version}，最新版本请见：\nhttps://t.me/tgto123update/{pinned_message.message_id}")
+                    #     bot.send_message(TG_ADMIN_USER_ID,disclaimer_text)
+                    #     if pinned_message.message_id == newest_id:
+                    #         break
+                    #     logger.warning(f"请更新最新版本，否则无法正常使用")
+                    #     bot.send_message(TG_ADMIN_USER_ID, f"请更新最新版本，否则无法正常使用")
+                    #     time.sleep(60)
                 break
             except Exception as e:
                 logger.error(f"转发频道消息失败: {str(e)}")
