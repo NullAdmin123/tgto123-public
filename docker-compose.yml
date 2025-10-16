@@ -2,7 +2,7 @@ version: '3'
 
 services:
   tgto123-service:
-    image: walkingd/tgto123:latest
+    image: janky88/tgto123:latest
     container_name: tgto123
     network_mode: host
     ports:
