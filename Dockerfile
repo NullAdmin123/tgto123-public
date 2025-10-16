@@ -4,6 +4,10 @@ FROM python:3.13-slim
 # 设置工作目录
 WORKDIR /app
 
+RUN apt-get update && \
+    apt-get install -y git && \
+    rm -rf /var/lib/apt/lists/*
+    
 # 设置Python不缓冲输出
 ENV PYTHONUNBUFFERED=1
 
@@ -21,4 +25,5 @@ RUN python -m compileall -b .
 RUN rm *.py
 
 # 运行Python脚本
+
 CMD ["python", "-O", "tgto123.pyc"]
