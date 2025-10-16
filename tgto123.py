@@ -1593,7 +1593,7 @@ def handle_start(message):
     try:  # 1593 行
     # ------------------ try 块内容开始，向右缩进 4 个空格 ------------------
     # 等待bot对象初始化完成
-    if bot:
+        if bot:
             pass  # <--- 必须有这一行，且缩进 8 个空格
         # 获取频道信息（返回Chat对象，而非字典）
         # channel_chat = bot.get_chat('@tgto123update') # 禁用版本检查
